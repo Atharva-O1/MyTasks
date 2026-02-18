@@ -21,10 +21,14 @@ def hello_world():
     mytasks = Mytasks(title="First Task", desc="Work related")
     db.session.add(mytasks)
     db.session.commit()
-    return render_template('index.html')
+    allTasks = Mytasks.query.all()
+    print(allTasks)
+    return render_template('index.html', allTasks=allTasks)
 
-@app.route('/home')
-def home():
+@app.route('/show')
+def show():
+    allTasks = Mytasks.query.all()
+    print(allTasks)
     return 'This is the home page'
 
 if __name__ == '__main__':
